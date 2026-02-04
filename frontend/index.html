@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="logo">
+                    <div class="logo-icon">🎯</div>
+                    <h1>Interview<span class="highlight">AI</span></h1>
+                    <p class="tagline">AI-Powered Interview Intelligence</p>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+                </form>
+                
+                <form id="register-form" class="auth-form hidden">
+                    <h2>Create Account</h2>
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-company">Company</label>
+                        <input type="text" id="reg-company" placeholder="Acme Inc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">🎯</div>
+                    <span class="logo-text">InterviewAI</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-view="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="jobs">
+                        <span class="nav-icon">💼</span>
+                        <span>Jobs</span>
+                    </li>
+                    <li class="nav-item" data-view="candidates">
+                        <span class="nav-icon">👥</span>
+                        <span>Candidates</span>
+                    </li>
+                    <li class="nav-item" data-view="compare">
+                        <span class="nav-icon">⚖️</span>
+                        <span>Compare</span>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar">👤</div>
+                        <div class="user-details">
+                            <span id="user-name">User</span>
+                            <span class="user-email" id="user-email">user@email.com</span>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn btn-ghost">Logout</button>
+                </div>
+            </nav>
+            
+            <main class="main-content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view active">
+                    <header class="view-header">
+                        <h1>Dashboard</h1>
+                        <button class="btn btn-primary" id="new-job-btn">+ New Job</button>
+                    </header>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-jobs">0</span>
+                                <span class="stat-label">Active Jobs</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-candidates">0</span>
+                                <span class="stat-label">Candidates</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎤</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-interviews">0</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                        </div>
+                        <div class="stat-card highlight">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-avg-score">--</span>
+                                <span class="stat-label">Avg Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <section class="recent-section">
+                        <h2>Top Candidates</h2>
+                        <div class="candidates-list" id="top-candidates">
+                            <p class="empty-state">No candidates yet. Create a job to get started!</p>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Jobs View -->
+                <div id="jobs-view" class="view">
+                    <header class="view-header">
+                        <h1>Jobs</h1>
+                        <button class="btn btn-primary" id="create-job-btn">+ Create Job</button>
+                    </header>
+                    <div class="jobs-grid" id="jobs-list">
+                        <p class="empty-state">No jobs created yet.</p>
+                    </div>
+                </div>
+                
+                <!-- Candidates View -->
+                <div id="candidates-view" class="view">
+                    <header class="view-header">
+                        <h1>Candidates</h1>
+                        <select id="job-filter" class="select">
+                            <option value="">All Jobs</option>
+                        </select>
+                    </header>
+                    <div class="candidates-table-container">
+                        <table class="data-table" id="candidates-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Job</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidates-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Compare View -->
+                <div id="compare-view" class="view">
+                    <header class="view-header">
+                        <h1>Compare Candidates</h1>
+                    </header>
+                    <div class="compare-selector">
+                        <p>Select candidates to compare (minimum 2):</p>
+                        <div id="compare-candidates-list" class="compare-checkboxes"></div>
+                        <button class="btn btn-primary" id="run-compare-btn" disabled>Compare Selected</button>
+                    </div>
+                    <div id="comparison-results" class="comparison-results hidden"></div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Modals -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <!-- Job Modal -->
+            <div id="job-modal" class="modal hidden">
+                <div class="modal-header">
+                    <h2>Create New Job</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="job-form">
+                    <div class="form-group">
+                        <label for="job-title">Job Title</label>
+                        <input type="text" id="job-title" placeholder="e.g., Senior Software Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-description">Description</label>
+                        <textarea id="job-description" rows="3" placeholder="Describe the role..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-skills">Required Skills (comma-separated)</label>
+                        <input type="text" id="job-skills" placeholder="e.g., Python, React, SQL">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Job</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Candidate Modal -->
+            <div id="candidate-modal" class="modal hidden">
+                <div class="modal-header">
+                    <h2>Add Candidate</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="candidate-form">
+                    <input type="hidden" id="candidate-job-id">
+                    <div class="form-group">
+                        <label for="candidate-name">Candidate Name</label>
+                        <input type="text" id="candidate-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidate-email">Email</label>
+                        <input type="email" id="candidate-email" placeholder="john@email.com">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Candidate</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Interview Modal -->
+            <div id="interview-modal" class="modal hidden">
+                <div class="modal-header">
+                    <h2>Upload Interview</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="interview-form">
+                    <input type="hidden" id="interview-candidate-id">
+                    <div class="upload-tabs">
+                        <button type="button" class="tab active" data-tab="file">Upload File</button>
+                        <button type="button" class="tab" data-tab="transcript">Paste Transcript</button>
+                    </div>
+                    <div id="file-tab" class="tab-content active">
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">📁</div>
+                            <p>Drag & drop audio/video file here</p>
+                            <p class="upload-hint">or click to browse</p>
+                            <input type="file" id="interview-file" accept=".mp3,.wav,.mp4,.webm,.m4a,.ogg" hidden>
+                        </div>
+                        <p id="file-name" class="file-name"></p>
+                    </div>
+                    <div id="transcript-tab" class="tab-content hidden">
+                        <div class="form-group">
+                            <label for="interview-transcript">Interview Transcript</label>
+                            <textarea id="interview-transcript" rows="10" placeholder="Paste the interview transcript here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Analyze Interview</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Interview Results Modal -->
+            <div id="results-modal" class="modal modal-large hidden">
+                <div class="modal-header">
+                    <h2>Interview Analysis</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div id="results-content" class="results-content">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
